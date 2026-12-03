@@ -15,12 +15,12 @@ Creating a ``mast-table``
 -------------------------
 
 `~mast_aladin.app.MastTable` instances can contain sources (defined by right ascension
-and declination columns) or footprints (defined by ``s_regions`` column with values of
+and declination columns) or footprints (defined by ``s_region`` column with values of
 `STC-S region <https://ivoa.net/documents/STC-S/>`_ strings describing the
 observation footprint). 
 
 We will use astroquery to retrieve an observation query result table (which contains the
-``s_regions`` column of footprints), and then we will initialize a
+``s_region`` column of footprints), and then we will initialize a
 `~mast_table.mast_table.MastTable` widget with the query results. We then display the
 ``obs_table`` in a sidecar splitting the bottom of the screen.
 
@@ -79,7 +79,7 @@ The Jupyter Lab workspace should now look like this:
 
 |
 
-Since our ``obs_table`` contains footprints defined in the ``s_regions`` column, those footprints
+Since our ``obs_table`` contains footprints defined in the ``s_region`` column, those footprints
 are what render in ``mast_aladin``.
 
 Synced selection and filtering
@@ -99,11 +99,11 @@ following cell to select all rows with ``observtn == 2``.
     )
 
 There are now 28 selected rows in ``mast-table`` and a corresponding 28 selected footprints
-in ``mast-aladin``.
+in ``mast-aladin`` (which are rendered in lime green upon selection).
 
 Now, let's apply a filter in ``mast-table``. Leveraging the same workflow described
 `(here) <https://mast-table.readthedocs.io/latest/catalogs.html#filters>`_, we will filter to
-only see observations from ``program``. With the selections set above and the filter we just
+only see observations from ``program==12487``. With the selections set above and the filter we just
 applied, the Jupyter Lab workspace should now look like this:
 
 .. image:: https://github.com/spacetelescope/widget-docs/blob/main/mast-aladin/sync_with_mast-table/selected_and_filtered.png?raw=true
