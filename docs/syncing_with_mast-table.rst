@@ -14,7 +14,7 @@ in ``mast-aladin`` are then synced to show in ``mast-table``.
 Creating a ``mast-table``
 -------------------------
 
-`~mast_aladin.app.MastTable` instances can contain sources (defined by right ascension
+`~mast_table.mast_table.MastTable` instances can contain sources (defined by right ascension
 and declination columns) or footprints (defined by ``s_region`` column with values of
 `STC-S region <https://ivoa.net/documents/STC-S/>`_ strings describing the
 observation footprint). 
@@ -101,8 +101,8 @@ following cell to select all rows with ``observtn == 2``.
 There are now 28 selected rows in ``mast-table`` and a corresponding 28 selected footprints
 in ``mast-aladin`` (which are rendered in lime green upon selection).
 
-Now, let's apply a filter in ``mast-table``. Leveraging the same workflow described
-`(here) <https://mast-table.readthedocs.io/latest/catalogs.html#filters>`_, we will filter to
+Now, let's apply a filter in ``mast-table``. Leveraging the same workflow described in ``mast-table``'s
+`filters documentation <https://mast-table.readthedocs.io/latest/catalogs.html#filters>`_, we will filter to
 only see observations from ``program==12487``. With the selections set above and the filter we just
 applied, the Jupyter Lab workspace should now look like this:
 
