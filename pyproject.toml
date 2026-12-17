@@ -6,7 +6,7 @@ authors = [
     { name = "mast-aladin developers" },
 ]
 dependencies = [
-    "ipyaladin @ https://github.com/tomdonaldson/ipyaladin/releases/download/0.8.2%2Bmast.2/ipyaladin-0.8.2+mast.2-py3-none-any.whl",
+    "ipyaladin @ git+https://github.com/cds-astro/ipyaladin.git@dev",
     "astroquery",
     "sidecar >= 0.8.1",
     "traitlets",
