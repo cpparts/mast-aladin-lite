@@ -676,11 +676,8 @@ class MastAladin(Aladin, DelayUntilRendered, AIDA):
                         "attribute."
                     )
 
-            # When displaying mast-aladin in a sidecar, set the app height
-            # to `-1`, which is meant to make ipyaladin fill its container.
-            # Note: `height=-1` does not work as intended when the widget
-            # is shown inline or in a popout.
-            self.height = -1
+            # when displaying mast-aladin in a sidecar, set to show fullscreen
+            self.full_screen = True
             sc = Sidecar(title=title, anchor=anchor, ref=ref)
             with sc:
                 display(self)
@@ -693,7 +690,6 @@ class MastAladin(Aladin, DelayUntilRendered, AIDA):
                 self._popout_output = widgets.Output()
 
             with self._popout_output:
-                self.height = 600
                 display(self.popout_button)
 
             if anchor in (None, "window"):
@@ -704,6 +700,9 @@ class MastAladin(Aladin, DelayUntilRendered, AIDA):
                 raise ValueError(
                     "Invalid anchor provided. Must be 'window' or 'tab'."
                 )
+
+            # now that it's displayed in the popout, set to show fullscreen
+            self.full_screen = True
         else:
             raise ValueError("Invalid loc provided. Must be 'inline', 'sidecar', or 'popout'.")
 
